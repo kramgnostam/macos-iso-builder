@@ -27,7 +27,7 @@ jobs:
   preflight:
     if: ${{ inputs.macos_version != '' }}
     runs-on: ubuntu-slim
-    timeout-minutes: 5
+    timeout-minutes: 50
     outputs:
       _build: ${{ steps.check.outputs._build }}
 
@@ -83,7 +83,7 @@ jobs:
     needs: preflight
     if: needs.preflight.outputs._build == 'true'
     runs-on: macos-latest
-    timeout-minutes: 15
+    timeout-minutes: 150
     permissions:
       contents: write
 
@@ -107,7 +107,7 @@ jobs:
       - name: Download macrecovery.py
         run: |
           echo "Downloading macrecovery.py from acidanthera/OpenCorePkg..."
-          curl --retry 3 --max-time 10 --connect-timeout 3 -OL "https://raw.githubusercontent.com/acidanthera/OpenCorePkg/master/Utilities/macrecovery/macrecovery.py"
+          curl --retry 3 --max-time 10 --connect-timeout 30 -OL "https://raw.githubusercontent.com/acidanthera/OpenCorePkg/master/Utilities/macrecovery/macrecovery.py"
 
       - name: Get version info
         id: version_info
